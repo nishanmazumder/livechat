@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import AuthContext from '../context/authContext';
+import AuthContext from '../context/authContext.js';
 import gsap from 'gsap';
 
 const Header = () => {

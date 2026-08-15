@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import { AuthProvider } from './context/authContext';
-import LoginPage from './Pages/Login';
-import RegisterPage from './Pages/Register';
-import ChatPage from './Pages/Chat';
-import ProtectedRoute from './components/ProtectedRoute';
-import HomePage from './Pages/Home';
-import Header from './components/Header';
-import Footer from './components/Footer';
+import { AuthProvider } from './context/authContext.js';
+import LoginPage from './Pages/Login.jsx';
+import RegisterPage from './Pages/Register.jsx';
+import ChatPage from './Pages/Chat.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import HomePage from './Pages/Home.jsx';
+import Header from './components/Header.js';
+import Footer from './components/Footer.js';
+
+type NoticeProps = {
+  notice: boolean;
+  setNotice: (notice: boolean) => void;
+};
 
 const App = () => {
-  const [notice, setNotice] = useState(false);
+  const [notice, setNotice] = useState<NoticeProps['notice']>(false);
 
   return (
     <AuthProvider>

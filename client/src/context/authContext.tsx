@@ -1,12 +1,25 @@
 import { useState, createContext, useEffect } from 'react';
-import { parseJwt } from '../utils/jwtParser';
-import API, { refreshAccessToken } from '../utils/api';
-import { useSocket } from '../utils/socket';
+import { parseJwt } from '../utils/jwtParser.js';
+import API, { refreshAccessToken } from '../utils/api.js';
+import { useSocket } from '../utils/socket.js';
 
-const AuthContext = createContext();
+type User = {
+  id?: string;
+  username?: string;
+};
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState({});
+type AuthContextType = {
+  user: User;
+  socket: any;
+  login: (crendential: any) => Promise<boolean>;
+  logout: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<User>({});
+
   const socket = useSocket(user);
 
   useEffect(() => {
