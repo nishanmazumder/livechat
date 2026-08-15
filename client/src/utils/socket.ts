@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useRef } from 'react';
 import { io } from 'socket.io-client';
+import type { User } from '../types/type';
 
-export const useSocket = (userData) => {
-  const socket = useRef(null);
+export const useSocket = (userData : User) => {
+  const socket = useRef<ReturnType<typeof io> | null>(null);
   const baseUrl = 'http://localhost:3000';
   const [isConnected, setIsConnected] = useState(false);
 

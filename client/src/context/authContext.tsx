@@ -1,19 +1,9 @@
-import { useState, createContext, useEffect } from 'react';
-import { parseJwt } from '../utils/jwtParser.js';
+import { useState, createContext, useEffect, useContext } from 'react';
+import { parseJwt } from '../utils/jwtParser.ts';
 import API, { refreshAccessToken } from '../utils/api.js';
-import { useSocket } from '../utils/socket.js';
+import { useSocket } from '../utils/socket.ts';
+import type { User, AuthContextType, UserLogin, JWTDecode, LoginResponse } from '../types/type.ts';
 
-type User = {
-  id?: string;
-  username?: string;
-};
-
-type AuthContextType = {
-  user: User;
-  socket: any;
-  login: (crendential: any) => Promise<boolean>;
-  logout: () => Promise<void>;
-};
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
@@ -29,7 +19,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (token) await refreshAccessToken();
       } catch (error) {
         logout();
-        throw new Error(error);
+        throw error;
       }
     };
 
@@ -37,16 +27,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   }, [user]);
 
-  const login = async (crendential) => {
-    return await API.post('/login', { crendential })
+  const login = async (crendential: UserLogin) => {
+    return await API.post<LoginResponse>('/login', { crendential })
       .then((response) => {
         localStorage.setItem('accessToken', response.data?.accessToken);
-        const decode = parseJwt(response.data?.accessToken);
+        const decode = parseJwt<JWTDecode>(response.data?.accessToken);
 
-        setUser({
-          id: decode?.id,
-          username: decode?.username,
-        });
+        if(decode) {
+          setUser({
+            id: decode.id,
+            username: decode.username,
+          });
+        }
 
         return true;
       })
@@ -74,5 +66,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     </AuthContext.Provider>
   );
 }
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+
+  return context;
+};
 
 export default AuthContext;

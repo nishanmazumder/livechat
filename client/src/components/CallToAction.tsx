@@ -1,6 +1,7 @@
+import {type JSX} from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const CallToAction = () => {
+const CallToAction = () : JSX.Element => {
   const navigate = useNavigate();
 
   return (

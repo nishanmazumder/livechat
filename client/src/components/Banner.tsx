@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef, type JSX } from 'react';
 import gsap from 'gsap';
 import bannerImage from '../assets/chat-app-image (1).png';
 
-const Banner = () => {
-  const heroRef = useRef(null);
-  const bgImageRef = useRef(null);
-  const heroTextRef = useRef(null);
+const Banner = () : JSX.Element => {
+  const heroRef = useRef<HTMLDivElement | null>(null);
+  const bgImageRef = useRef<HTMLImageElement | null>(null);
+  const heroTextRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     gsap.fromTo(

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/authContext.js';
-import LoginPage from './Pages/Login.jsx';
+import LoginPage from './Pages/Login.js';
 import RegisterPage from './Pages/Register.jsx';
 import ChatPage from './Pages/Chat.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
-import HomePage from './Pages/Home.jsx';
-import Header from './components/Header.js';
-import Footer from './components/Footer.js';
+import HomePage from './Pages/Home';
+import Header from './components/Header';
+import Footer from './components/Footer';
 
 type NoticeProps = {
   notice: boolean;

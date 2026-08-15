@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState, useContext } from 'react';
+import React, { useEffect, useRef, useState, useContext, type HtmlHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
-import AuthContext from '../context/authContext.js';
+import { useAuth } from '../context/authContext';
 import gsap from 'gsap';
 
 const Header = () => {
-  const { user, logout } = useContext(AuthContext);
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const headerRef = useRef(null);
@@ -26,7 +26,7 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   });
 
-  const loginButton = () => {
+  const loginButton = () : React.ReactNode => {
     let button = (
       <button
         onClick={() => navigate('/login')}
@@ -50,7 +50,7 @@ const Header = () => {
     return button;
   };
 
-  const handleLogout = () => {
+  const handleLogout = () : void => {
     logout();
     navigate('/login');
   };

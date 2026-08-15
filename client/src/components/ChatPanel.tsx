@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 
 const options = {
   hour: 'numeric',
@@ -9,8 +9,8 @@ const options = {
   year: 'numeric',
 };
 
-const ChatPanel = ({ messages, onSend }) => {
-  const messagesEndRef = useRef(null);
+const ChatPanel = ({ messages, onSend }) : JSX.Element => {
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const [text, setText] = useState('');
 
   const handleSubmit = (e) => {

@@ -1,12 +1,21 @@
 // src/pages/ChatPage.jsx
 import React, { useState, useEffect, useRef, useContext } from 'react';
-import AuthContext from '../context/authContext';
+import AuthContext, { useAuth } from '../context/authContext';
 import UserDetails from '../components/UserDetails';
 import ChatPanel from '../components/ChatPanel';
 import UserList from '../components/UserList';
 import RoomList from '../components/RoomList';
 
-const dummyMessages = [
+type Message = {
+  senderId: number;
+  receiverId: number;
+  message: string;
+  time: Date;
+};
+
+type Messages = Message[];
+
+const dummyMessages : Messages = [
   {
     senderId: 1,
     receiverId: 2,
@@ -40,7 +49,7 @@ const dummyMessages = [
 ];
 
 const ChatPage = () => {
-  const { socket, user } = useContext(AuthContext);
+  const { socket, user } = useAuth();
   const [activeUsers, setActiveUsers] = useState([]);
   const [receiver, setReceiver] = useState(null);
   const [messages, setMessages] = useState(dummyMessages);
@@ -48,12 +57,12 @@ const ChatPage = () => {
   useEffect(() => {
     
     // load message
-    socket.on('user_messages', (msgArray) => {
+    socket.on('user_messages', (msgArray : Messages) => {
       msgArray.map((data) => setMessages((prvMsg) => [...prvMsg, data]));
     });
 
     // send message
-    socket.on('receive_message', (msg) => {
+    socket.on('receive_message', (msg : Message) => {
       setMessages((prvMsg) => [...prvMsg, msg]);
     });
 

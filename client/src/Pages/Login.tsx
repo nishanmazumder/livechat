@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
-import AuthContext from '../context/authContext';
+import {useAuth} from '../context/authContext';
 import loginImage from '../assets/chat-app-image (3).png';
 
 const LoginPage = () => {
-  const imageRef = useRef(null);
-  const formRef = useRef(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { login } = useContext(AuthContext);
+  const { login } = useAuth();
   const redirectTo = useNavigate();
 
   useEffect(() => {
@@ -30,7 +30,7 @@ const LoginPage = () => {
     });
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit : (e: React.FormEvent<HTMLFormElement>) => Promise<void> = async (e) => {
     e.preventDefault();
     const response = await login({ email, password });
     if (response) redirectTo('/chat');
