@@ -1,8 +1,8 @@
-import { useContext } from 'react';
-import AuthContext from '../context/authContext';
+import { type ReactNode } from 'react';
+import {useAuth} from '../context/authContext';
 
-const UserDetails = () => {
-  const { user } = useContext(AuthContext);
+const UserDetails = () : ReactNode => {
+  const { user } = useAuth();
 
   return (
     <>

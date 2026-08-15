@@ -1,17 +1,17 @@
-import React, { useEffect, useRef, useState, useContext } from 'react';
+import React, { useEffect, useRef, useState, useContext, type FormEventHandler } from 'react';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
-import AuthContext from '../context/authContext';
+import {useAuth} from '../context/authContext';
 import API from '../utils/api';
 import loginImage from '../assets/chat-app-image (3).png';
 
 const RegisterPage = () => {
-  const imageRef = useRef(null);
-  const formRef = useRef(null);
+  const imageRef = useRef<HTMLDivElement | null>(null);
+  const formRef = useRef<HTMLDivElement | null>(null);
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { login } = useContext(AuthContext);
+  const { login } = useAuth();
   const redirectTo = useNavigate();
 
   useEffect(() => {
@@ -32,7 +32,7 @@ const RegisterPage = () => {
     });
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit : FormEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
 
     API.post('/register')

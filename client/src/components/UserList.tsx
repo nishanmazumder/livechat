@@ -1,8 +1,24 @@
-import React, { useState, useEffect, useContext } from 'react';
-import AuthContext from '../context/authContext';
+import { useState, useEffect } from 'react';
+import {useAuth} from '../context/authContext';
 import API from '../utils/api';
 
-const usersDefault = [
+type User = {
+  _id: string;
+  name: string;
+  active: boolean;
+  avatar: string;
+  unread: number;
+};  
+
+type Users = User[];
+
+type UserListProps = {
+  setReceiver: (receiverId: string) => void;
+  selectedReceiver: string | null;
+  activeUsers: string[];
+};
+
+const usersDefault : Users = [
   {
     _id: 1,
     name: 'Alice',
@@ -33,13 +49,13 @@ const usersDefault = [
   },
 ];
 
-const UserList = ({ setReceiver, selectedReceiver, activeUsers }) => {
+const UserList = ({ setReceiver, selectedReceiver, activeUsers } : UserListProps) => {
   const [users, setUsers] = useState(usersDefault);
-  const { user } = useContext(AuthContext);
+  const { user } = useAuth();
 
   useEffect(() => {
     const getUsers = async () => {
-      return await API.get('/users')
+      return await API.get<Users>('/users')
         .then((response) => {
           const filteredUsers = response?.data.filter(
             (getUser) => getUser._id !== user.id
@@ -76,7 +92,7 @@ const UserList = ({ setReceiver, selectedReceiver, activeUsers }) => {
               <div className='relative'>
                 <img
                   src={user?.avatar}
-                  alt={user.username}
+                  alt={user?.name}
                   className='w-10 h-10 rounded-full object-cover'
                 />
                 {user?.active && (
@@ -84,7 +100,7 @@ const UserList = ({ setReceiver, selectedReceiver, activeUsers }) => {
                 )}
               </div>
               <div className='flex-1'>
-                <span>{user.username}</span>
+                <span>{user.name}</span>
                 {user?.unread > 0 && (
                   <span className='ml-2 bg-red-600 text-white text-xs px-2 py-0.5 rounded-full'>
                     {user?.unread}

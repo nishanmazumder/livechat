@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import serviceImage1 from '../assets/chat-app-image (2).png';
 import serviceImage2 from '../assets/chat-app-image (3).png';
 
-const Service = () => {
-  const image1Ref = useRef(null);
-  const image2Ref = useRef(null);
+const Service = () : ReactNode => {
+  const image1Ref = useRef<HTMLImageElement | null>(null);
+  const image2Ref = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     gsap.to(image1Ref.current, {

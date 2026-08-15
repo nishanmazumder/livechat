@@ -1,4 +1,6 @@
-const RoomList = () => {
+import type { ReactNode } from "react";
+
+const RoomList = () : ReactNode => {
     return (
       <>
         <div className='mt-2'>

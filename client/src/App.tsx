@@ -4,7 +4,7 @@ import { AuthProvider } from './context/authContext.js';
 import LoginPage from './Pages/Login.js';
 import RegisterPage from './Pages/Register.jsx';
 import ChatPage from './Pages/Chat.jsx';
-import ProtectedRoute from './components/ProtectedRoute.jsx';
+import ProtectedRoute from './components/ProtectedRoute.js';
 import HomePage from './Pages/Home';
 import Header from './components/Header';
 import Footer from './components/Footer';
