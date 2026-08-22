@@ -8,7 +8,7 @@ const registerChatSocket = require('./socket/chatSocket');
 
 async function startServer() {
   await getDatabase();
-  await ensureIndexes();
+  // await ensureIndexes();
 
   const app = createApp();
   const httpServer = http.createServer(app);
