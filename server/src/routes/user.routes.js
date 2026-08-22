@@ -13,8 +13,6 @@ router.get('/users', authenticateToken, async (_req, res) => {
       .sort({ username: 1 })
       .toArray();
 
-      console.log('Users retrieved:', users);
-
     return res.json(
       users.map((user) => ({
         ...user,
